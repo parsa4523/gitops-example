@@ -1,0 +1,15 @@
+# values.yaml
+
+# URL of your running Gitea instance
+giteaRootURL: http://gitea:3000
+
+enabled: true
+
+existingSecret: gitea-runner-token
+existingSecretKey: token
+
+
+# Number of runner pods
+statefulset:
+  replicas: 1
+
