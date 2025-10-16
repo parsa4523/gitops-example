@@ -1,0 +1,22 @@
+gitea:
+  admin:
+    username: admin
+    password: "admin"
+    email: "admin@example.com"
+  config:
+    server:
+      ROOT_URL: "https://git.example.com/"
+    database:
+      DB_TYPE: postgres
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: git.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: git-tls
+        hosts:
+          - git.example.com
