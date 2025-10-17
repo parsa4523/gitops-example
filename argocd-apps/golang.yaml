@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp
+  namespace: argocd
+  annotations:
+    # tell image-updater which image to track
+    argocd-image-updater.argoproj.io/image-list: myapp=ghcr.io/parsa4523/golang-example
+    # strategy: latest, semver, digest, etc.
+    argocd-image-updater.argoproj.io/myapp.update-strategy: latest
+    # optional: restrict tags that are valid
+    argocd-image-updater.argoproj.io/myapp.allow-tags: regexp:^v?\d+\.\d+\.\d+$
+    # optional: auto-commit updated manifests
+    argocd-image-updater.argoproj.io/write-back-method: git
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/parsa4523/gitops-example.git
+    path: apps/golang
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

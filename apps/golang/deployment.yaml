@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: golang-example
+  namespace: golang-example
+  labels:
+    app: golang-example
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: golang-example
+  template:
+    metadata:
+      labels:
+        app: golang-example
+    spec:
+      containers:
+        - name: golang-example
+          image: ghcr.io/parsa4523/golang-example:9412ba7aab39dd03b7aebaf8882b4800df91a5c0 # <-- Image Updater will bump this tag
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
