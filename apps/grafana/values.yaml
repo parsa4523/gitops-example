@@ -1,5 +1,5 @@
 adminUser: admin
 adminPassword: admin
-replica: 2
+replicas: 2
 service:
   type: ClusterIP
