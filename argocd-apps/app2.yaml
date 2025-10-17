@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app2
+  namespace: app2
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/parsa4523/gitops-example.git'
+    targetRevision: main
+    path: apps/guestbook
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: app2
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
